@@ -1,0 +1,18 @@
+/* Node text stays usable in compact, fully fitted views. */
+.graph-node[data-view="flow"] .node-description,.graph-node[data-view="domain"] .node-description,.graph-node[data-view="component"] .node-description{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.graph-node[data-view="domain"] .node-title,.graph-node[data-view="flow"] .node-title,.graph-node[data-view="component"] .node-title{line-height:1.25}
+@media(max-width:700px){
+  .graph-node[data-view="overview"]{padding:10px;gap:6px;overflow:hidden}
+  .graph-node[data-view="overview"] .node-icon{width:25px;height:25px;flex:none}
+  .graph-node[data-view="overview"] .node-icon .icon{width:15px;height:15px}
+  .graph-node[data-view="overview"] .node-title{font-size:12.5px;line-height:1.2;overflow-wrap:anywhere}
+  .graph-node[data-view="overview"] .node-description{font-size:10px;line-height:1.2;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+  .graph-node[data-view="overview"] .node-eyebrow{font-size:9px}
+  .graph-node[data-view="domain"],.graph-node[data-view="flow"],.graph-node[data-view="component"],.graph-node[data-view="checks"],.graph-node[data-view="background"]{padding:9px 10px;gap:5px;overflow:hidden}
+  .graph-node[data-view="domain"] .node-icon,.graph-node[data-view="flow"] .node-icon,.graph-node[data-view="component"] .node-icon,.graph-node[data-view="checks"] .node-icon,.graph-node[data-view="background"] .node-icon{width:24px;height:24px;flex:none}
+  .graph-node[data-view="domain"] .node-icon .icon,.graph-node[data-view="flow"] .node-icon .icon,.graph-node[data-view="component"] .node-icon .icon,.graph-node[data-view="checks"] .node-icon .icon,.graph-node[data-view="background"] .node-icon .icon{width:14px;height:14px}
+  .graph-node[data-view="domain"] .node-title,.graph-node[data-view="flow"] .node-title,.graph-node[data-view="component"] .node-title,.graph-node[data-view="checks"] .node-title,.graph-node[data-view="background"] .node-title{font-size:11.5px;overflow-wrap:anywhere}
+  .graph-node[data-view="domain"] .node-description,.graph-node[data-view="flow"] .node-description,.graph-node[data-view="component"] .node-description,.graph-node[data-view="checks"] .node-description{font-size:10px;line-height:1.2;-webkit-line-clamp:2;display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}
+  .graph-node[data-view="checks"] .node-description{-webkit-line-clamp:4}
+  .graph-node[data-view="domain"] .node-eyebrow,.graph-node[data-view="flow"] .node-eyebrow,.graph-node[data-view="component"] .node-eyebrow,.graph-node[data-view="checks"] .node-eyebrow,.graph-node[data-view="background"] .node-eyebrow{font-size:9px}
+}

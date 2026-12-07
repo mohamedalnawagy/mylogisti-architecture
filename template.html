@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>MyLogisti — Architecture Explorer</title>
+  <style>/*__STYLE__*/</style>
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-route" viewBox="0 0 24 24"><circle cx="5" cy="5" r="2"/><circle cx="19" cy="19" r="2"/><path d="M7 5h7a5 5 0 0 1 0 10H9a4 4 0 0 0 0 8"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5 9-5Zm-9 5v10l9 5 9-5V7M12 12v10"/></symbol>
+    <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2 20 5v6c0 5-3 8-8 11-5-3-8-6-8-11V5l8-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 .5l2-2a5 5 0 0 0-7-7l-1.2 1.2M14 11a5 5 0 0 0-7-.5l-2 2a5 5 0 0 0 7 7l1.2-1.2"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5V2Zm9 0v5h5M8 12h8M8 16h8"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5 19 19M19 5 5 19"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M9 3H3v6m0-6 7 7m5-7h6v6m0-6-7 7M3 15v6h6m-6 0 7-7m11 1v6h-6m6 0-7-7"/></symbol>
+    <symbol id="i-fit" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/><rect x="7" y="7" width="10" height="10" rx="1"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7V3l-4 4h4a8 8 0 1 0 1 7"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 15a8 8 0 0 1-11-11 8 8 0 1 0 11 11Z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 4 12 8-12 8V4Z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 4v16M17 4v16"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H4m6-6-6 6 6 6"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 5h18M6 12h12m-9 7h6"/></symbol>
+    <symbol id="i-warehouse" viewBox="0 0 24 24"><path d="M3 20V8l9-5 9 5v12H3Z"/><path d="M7 20v-8h10v8M7 16h10M3 9h18"/></symbol>
+    <symbol id="i-customs" viewBox="0 0 24 24"><path d="M6 2h9l4 4v15H6V2Zm9 0v5h4M9 11h7M9 15h4"/><path d="m14 18 2 2 4-4"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2 6h12v11H2V6Zm12 4h4l4 4v3h-8v-7Z"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+    <symbol id="i-inventory" viewBox="0 0 24 24"><path d="M3 7 8 4l5 3-5 3-5-3Zm10 0 5-3 5 3-5 3-5-3ZM3 13l5-3 5 3-5 3-5-3Zm10 0 5-3 5 3-5 3-5-3ZM3 13v6l5 3 5-3v-6M13 13v6l5 3 5-3v-6"/></symbol>
+    <symbol id="i-payment" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h5"/></symbol>
+    <symbol id="i-message" viewBox="0 0 24 24"><path d="M3 4h18v13H9l-6 4V4Z"/><path d="M7 9h10M7 13h7"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2H3ZM17 5a3 3 0 0 1 0 6M17 14a5 5 0 0 1 4 5v1h-3"/></symbol>
+    <symbol id="i-catalog" viewBox="0 0 24 24"><path d="M12 5c-3-2-6-2-9-1v15c3-1 6-1 9 1 3-2 6-2 9-1V4c-3-1-6-1-9 1Zm0 0v15"/></symbol>
+    <symbol id="i-governance" viewBox="0 0 24 24"><path d="M8 3h8l1 2h3v17H4V5h3l1-2Z"/><path d="m8 13 3 3 5-6"/></symbol>
+  </svg>
+
+  <div class="app-shell" id="appShell">
+    <header class="app-header">
+      <button class="icon-button mobile-nav-button" id="menuButton" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="navRail"><svg class="icon"><use href="#i-menu"/></svg></button>
+      <div class="brand" aria-label="MyLogisti Architecture Explorer"><span class="brand-mark"><img class="brand-logo" src="data:image/png;base64,/*__BRAND_MARK__*/" alt=""></span><span class="brand-context">Architecture Explorer</span></div>
+      <div class="header-search"><svg class="icon"><use href="#i-search"/></svg><label class="sr-only" for="searchInput">Search architecture</label><input id="searchInput" type="search" autocomplete="off" placeholder="Search areas, classes, methods, routes"><kbd>/</kbd><div class="search-results" id="searchResults" role="listbox" hidden></div></div>
+      <div class="header-actions"><button class="icon-button" id="inventoryButton" type="button" aria-label="Browse technical inventory" title="Browse technical inventory"><svg class="icon"><use href="#i-file"/></svg></button><button class="icon-button" id="themeButton" type="button" aria-label="Switch theme" title="Switch theme"><svg class="icon"><use href="#i-moon"/></svg></button></div>
+    </header>
+    <div class="nav-backdrop" id="navBackdrop" hidden></div>
+    <nav class="nav-rail" id="navRail" aria-label="Main navigation">
+      <div class="rail-head"><strong>Explore</strong><button class="rail-toggle icon-button" id="railToggle" type="button" aria-label="Collapse sidebar" aria-expanded="true" aria-controls="navRail"><svg class="icon"><use href="#i-menu"/></svg></button></div>
+      <div class="rail-items" id="railItems"></div>
+      <div class="rail-footer"><span class="rail-source">Source map<br><small id="versionBadge"></small></span></div>
+    </nav>
+    <main class="workspace" id="workspace">
+      <div class="toolbar" id="graphToolbar">
+        <div class="toolbar-context"><div class="breadcrumbs" id="breadcrumbs"></div><h1 id="pageTitle">Understand the system</h1><span id="viewLabel" hidden></span><p id="pageDescription" hidden></p></div>
+        <div class="entry-actions" id="entryActions" role="group" aria-label="Ways to explore">
+          <button class="mode-button" id="exploreButton" type="button"><svg class="icon"><use href="#i-catalog"/></svg><span>Understand the system</span></button>
+          <button class="mode-button" id="journeyButton" type="button"><svg class="icon"><use href="#i-route"/></svg><span>Follow a request</span></button>
+          <button class="mode-button" id="freeButton" type="button"><svg class="icon"><use href="#i-grid"/></svg><span>Explore freely</span></button>
+        </div>
+        <div class="toolbar-pickers">
+          <label class="sr-only" for="journeySelect">Choose a request journey</label><select id="journeySelect" aria-label="Choose a request journey"></select>
+          <select id="typeFilter" aria-label="Filter components by type" hidden><option value="all">All component types</option></select>
+          <select id="areaSelect" aria-label="Choose business area" hidden><option value="">Complete overview</option></select>
+          <select id="checksEndpointSelect" aria-label="Choose endpoint for request checks" hidden></select>
+          <select id="erdScope" aria-label="Choose ERD area" hidden></select>
+          <input id="erdSearch" type="search" list="erdTableNames" placeholder="Find a table" aria-label="Find a database table" hidden><datalist id="erdTableNames"></datalist>
+          <label class="erd-orm-toggle" id="erdOrmWrap" hidden><input id="erdOrmToggle" type="checkbox"> ORM links</label>
+          <button class="text-button discovery-action" id="lifecycleButton" type="button" hidden>Follow business lifecycle</button>
+          <button class="text-button discovery-action" id="actorsButton" type="button">People & roles</button>
+          <button class="text-button discovery-action" id="capabilitiesButton" type="button">Capabilities</button>
+          <button class="text-button" id="methodsToggle" type="button" hidden>Show all methods</button>
+          <button class="text-button" id="clearButton" type="button" hidden>Clear selection</button>
+          <button class="tool-button help-button" id="helpButton" type="button" aria-label="About this view" aria-expanded="false" title="About this view">?</button>
+          <button class="tool-button key-button" id="keyButton" type="button" aria-label="Show map key" aria-expanded="false" title="Show map key"><svg class="icon"><use href="#i-filter"/></svg></button>
+        </div>
+        <div class="toolbar-right"><button class="tool-button" id="zoomOutButton" type="button" aria-label="Zoom out" title="Zoom out">&minus;</button><span class="zoom-level" id="zoomLevel">100%</span><button class="tool-button" id="zoomInButton" type="button" aria-label="Zoom in" title="Zoom in">+</button><span class="tool-separator"></span><button class="tool-button" id="fitButton" type="button" title="Fit graph"><svg class="icon"><use href="#i-fit"/></svg><span>Fit</span></button><button class="tool-button" id="resetButton" type="button" title="Reset graph"><svg class="icon"><use href="#i-refresh"/></svg><span>Reset</span></button><button class="tool-button" id="canvasButton" type="button" title="Expand canvas" aria-label="Expand canvas"><svg class="icon"><use href="#i-expand"/></svg><span>Expand</span></button></div>
+      </div>
+      <div class="graph-stage" id="graphStage">
+        <div class="graph-viewport" id="graphViewport" tabindex="0" aria-label="Interactive architecture graph. Drag to pan and use the mouse wheel to zoom."><div class="graph-world" id="graphWorld"><div class="group-layer" id="groupLayer"></div><svg class="edge-layer" id="edgeLayer" aria-hidden="true"><defs><marker id="edgeArrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M1 1 7 4 1 7" fill="none" stroke="var(--edge)" stroke-width="1.4"/></marker><marker id="edgeArrowActive" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M1 1 7 4 1 7" fill="none" stroke="var(--edge-active)" stroke-width="1.8"/></marker></defs><g id="edgeGroup"></g></svg><div class="node-layer" id="nodeLayer"></div></div></div>
+        <div class="graph-empty" id="graphEmpty" hidden><strong>No components match this filter.</strong><button class="button secondary" id="emptyReset" type="button">Show all components</button></div>
+        <div class="coverage-badge" id="coverageBadge" aria-live="polite"></div>
+        <section class="story-strip" id="systemStory" hidden aria-label="Guided system story"><div class="story-top"><span class="story-icon" id="storyIcon"></span><span id="storyCounter"></span><button class="story-close panel-collapse" id="storyCollapse" type="button" aria-expanded="true">Collapse</button><button class="story-close" id="storyExit" type="button" aria-label="Exit system guide">Exit guide</button></div><div class="story-progress" id="storyProgress" aria-label="System guide chapters"></div><h2 id="storyTitle"></h2><p id="storyCopy"></p><div class="story-links" id="storyLinks"></div><div class="story-actions"><button class="tool-button" id="storyPrevious" type="button">Back</button><button class="button primary" id="storyNext" type="button">Next <svg class="icon"><use href="#i-arrow"/></svg></button></div></section>
+        <section class="journey-dock" id="journeyDock" hidden aria-label="Request journey controls"><div class="journey-head"><span id="journeyCounter"></span><span id="journeyMode"></span><button class="story-close panel-collapse" id="journeyCollapse" type="button" aria-expanded="true">Collapse</button><button id="exitJourney" class="story-close" type="button">Exit journey</button></div><p class="journey-goal" id="journeyGoal"></p><div class="story-levels" id="storyLevels" role="group" aria-label="Story detail level"><button id="businessLevel" type="button" aria-pressed="true">Business story</button><button id="technicalLevel" type="button" aria-pressed="false">Technical trace</button><button id="storyLibraryButton" type="button">All stories</button></div><div class="chapter-progress" id="chapterProgress" aria-label="Story chapters"></div><div class="journey-chapter" id="journeyChapter"></div><h2 id="journeyStepTitle"></h2><p class="journey-component" id="journeyComponent"></p><p id="journeyStepCopy"></p><p class="journey-context" id="journeyContext"></p><div class="journey-decision" id="journeyDecision" hidden></div><details class="journey-trace" id="journeyTrace"><summary>Technical trace and source</summary><div id="journeyTraceContent"></div></details><div class="journey-detail-actions"><button class="inline-link" id="journeyChapterDetails" type="button" hidden>Chapter overview <svg class="icon"><use href="#i-chevron"/></svg></button><button class="inline-link" id="journeyStepDetails" type="button">Open step details <svg class="icon"><use href="#i-chevron"/></svg></button></div><div class="journey-controls"><div class="playback"><button class="tool-button" id="previousButton" type="button" aria-label="Previous step"><svg class="icon flip"><use href="#i-chevron"/></svg></button><button class="play-button" id="playButton" type="button" aria-label="Play journey"><svg class="icon"><use href="#i-play"/></svg></button><button class="tool-button" id="nextButton" type="button" aria-label="Next step"><svg class="icon"><use href="#i-chevron"/></svg></button><button class="tool-button" id="restartButton" type="button" aria-label="Restart journey"><svg class="icon"><use href="#i-refresh"/></svg></button></div><div class="progress-track"><div id="progressFill"></div></div><div class="journey-options"><label for="branchSelect">Outcome</label><select id="branchSelect"><option value="">Success path</option></select><label for="speedSelect">Speed</label><select id="speedSelect"><option value="1800">Slow</option><option value="1100" selected>Normal</option><option value="550">Fast</option></select></div></div><small class="journey-note">Illustrated from source code. This is not live tracing.</small></section>
+        <section class="lifecycle-dock" id="lifecycleDock" hidden aria-label="Business lifecycle guide"><div class="lifecycle-copy"><span class="dialog-kicker" id="lifecycleCounter"></span><h2 id="lifecycleStepTitle"></h2><p id="lifecycleStepCopy"></p><small id="lifecycleHandoff"></small></div><div class="lifecycle-actions"><div class="lifecycle-playback"><button class="tool-button" id="lifecyclePrevious" type="button" aria-label="Previous business step">Back</button><button class="button primary" id="lifecycleNext" type="button">Next</button><button class="tool-button" id="lifecyclePlay" type="button">Play</button><button class="tool-button" id="lifecycleRestart" type="button">Restart</button><select id="lifecycleSpeed" aria-label="Playback speed"><option value="2200">Slow</option><option value="1400" selected>Normal</option><option value="750">Fast</option></select></div><label class="lifecycle-outcome" id="lifecycleOutcomeWrap" for="lifecycleOutcome" hidden>Outcome <select id="lifecycleOutcome" aria-label="Choose a documented alternative outcome"></select></label><button class="inline-link" id="lifecycleDetail" type="button">Read this step and its source</button><small>Separate requests and processes. This is a source-based illustration, not live traffic.</small></div></section>
+        <div class="context-popover" id="infoPanel" hidden role="region" aria-label="About this view"><div class="popover-head"><strong id="infoTitle"></strong><button class="icon-button" id="closeInfo" type="button" aria-label="Close view information"><svg class="icon"><use href="#i-close"/></svg></button></div><p id="infoCopy"></p><div id="glossaryContent"></div></div>
+        <div class="context-popover key-popover" id="graphLegend" hidden role="region" aria-label="Map key"><div class="popover-head"><strong id="legendTitle">Map key</strong><button class="icon-button" id="closeKey" type="button" aria-label="Close map key"><svg class="icon"><use href="#i-close"/></svg></button></div><div id="legendContent"></div></div>
+        <div class="graph-hint" id="graphHint" hidden>Drag to pan &middot; Scroll to zoom &middot; Click for an overview / Double-click for more detail</div>
+      </div>
+      <div class="overview-shortcuts" id="overviewShortcuts" hidden><div id="shortcutList"></div></div>
+    </main>
+  </div>
+
+  <dialog class="detail-dialog" id="detailDialog" aria-labelledby="dialogTitle"><div class="dialog-frame"><header class="dialog-head"><div><span class="dialog-kicker" id="dialogKicker"></span><h2 id="dialogTitle"></h2><p id="dialogSubtitle"></p></div><div class="dialog-actions"><button class="icon-button" id="dialogBack" type="button" aria-label="Go back" title="Go back" hidden><svg class="icon"><use href="#i-back"/></svg></button><button class="icon-button" id="dialogClose" type="button" aria-label="Close details" title="Close details"><svg class="icon"><use href="#i-close"/></svg></button></div></header><nav class="dialog-tabs" id="dialogTabs" aria-label="Detail sections"></nav><div class="dialog-content" id="dialogContent" tabindex="0"></div><footer class="dialog-footer"><span id="dialogStatus"></span><button class="button primary" id="exploreInside" type="button" hidden>Explore inside <svg class="icon"><use href="#i-arrow"/></svg></button></footer></div></dialog>
+  <dialog class="story-library-dialog" id="storyLibrary" aria-labelledby="storyLibraryTitle"><div class="library-frame"><header class="library-head"><div><span class="dialog-kicker">Business stories and request traces</span><h2 id="storyLibraryTitle">Choose a story</h2><p>Follow work across people and requests, then inspect a detailed request trace where available.</p></div><button class="icon-button" id="closeStoryLibrary" type="button" aria-label="Close story library"><svg class="icon"><use href="#i-close"/></svg></button></header><div class="library-filters"><label><span class="sr-only">Search stories</span><input id="storySearch" type="search" placeholder="Search actions, people, or areas"></label><label><span class="sr-only">Filter stories by actor</span><select id="storyActor"><option value="all">All actors</option></select></label></div><div class="library-count" id="storyCount"></div><div class="library-results" id="storyResults"></div><footer class="library-footer">Three cross-request lifecycles and five detailed request traces are reviewed. Other routes remain indexed in the technical inventory.</footer></div></dialog>
+  <dialog class="story-library-dialog discovery-dialog" id="discoveryDialog" aria-labelledby="discoveryTitle"><div class="library-frame"><header class="library-head"><div><span class="dialog-kicker">Backend discovery</span><h2 id="discoveryTitle">People & roles</h2><p id="discoveryIntro"></p></div><button class="icon-button" id="closeDiscovery" type="button" aria-label="Close discovery"><svg class="icon"><use href="#i-close"/></svg></button></header><div class="library-filters"><label><span class="sr-only">Search discoveries</span><input id="discoverySearch" type="search" placeholder="Search people, actions, records, or routes"></label><label><span class="sr-only">Filter by area</span><select id="discoveryPillar"><option value="all">All areas</option></select></label></div><div class="library-count" id="discoveryCount"></div><div class="library-results" id="discoveryResults"></div><footer class="library-footer" id="discoveryFooter"></footer></div></dialog>
+
+  <script>/*__DATA__*/
+/*__APP__*/</script>
+</body>
+</html>

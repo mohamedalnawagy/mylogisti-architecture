@@ -1,0 +1,25 @@
+/* The first screen is a layered dependency map, with request checks and side work. */
+body.architecture-mode .graph-node[data-view="architecture"]{padding:11px 13px;gap:9px;overflow:hidden;align-items:flex-start}
+body.architecture-mode .graph-node[data-view="architecture"] .node-icon{width:31px;height:31px;flex:none;border-radius:8px}
+body.architecture-mode .graph-node[data-view="architecture"] .node-icon .icon{width:17px;height:17px}
+body.architecture-mode .graph-node[data-view="architecture"] .node-title{font-size:14px;line-height:1.22;overflow-wrap:anywhere}
+body.architecture-mode .graph-node[data-view="architecture"] .node-eyebrow{font-size:10px}
+body.architecture-mode .graph-node[data-view="architecture"] .node-description{font-size:11.5px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+body.architecture-mode .graph-node[data-view="architecture"][data-kind="middleware"],body.architecture-mode .graph-node[data-view="architecture"][data-kind="auth"],body.architecture-mode .graph-node[data-view="architecture"][data-kind="validation"]{--node-color:var(--amber);--node-soft:var(--amber-soft)}
+body.architecture-mode .graph-node[data-view="architecture"][data-kind="archgroup"]{--node-color:var(--amber);--node-soft:var(--amber-soft);border-style:dashed}
+body.architecture-mode .graph-node[data-view="architecture"][data-node-id="arch:support-group"]{--node-color:var(--accent);--node-soft:var(--accent-soft)}
+body.architecture-mode .graph-node[data-view="architecture"][data-kind="data"],body.architecture-mode .graph-node[data-view="architecture"][data-kind="model"],body.architecture-mode .graph-node[data-view="architecture"][data-kind="repository"]{--node-color:var(--blue);--node-soft:var(--blue-soft)}
+body.architecture-mode .graph-node[data-view="architecture"][data-kind="response"]{--node-color:var(--accent);--node-soft:var(--accent-soft)}
+body.architecture-mode .graph-group{background:color-mix(in srgb,var(--surface) 57%,transparent);border-style:dashed}
+body.architecture-mode .graph-group .group-label{font-size:11px;letter-spacing:.035em;color:var(--ink-soft)}
+body.architecture-mode .edge-path.architecture-primary-edge{stroke-width:2.5}
+body.architecture-mode .edge-path.architecture-side-edge{stroke-dasharray:5 5;opacity:.7}
+body.architecture-mode .edge-path.architecture-side-edge.active{opacity:1}
+@media(max-width:1000px){
+  body.architecture-mode .graph-node[data-view="architecture"]{padding:9px;gap:6px}
+  body.architecture-mode .graph-node[data-view="architecture"] .node-icon{width:23px;height:23px}
+  body.architecture-mode .graph-node[data-view="architecture"] .node-icon .icon{width:14px;height:14px}
+  body.architecture-mode .graph-node[data-view="architecture"] .node-title{font-size:11.8px}
+  body.architecture-mode .graph-node[data-view="architecture"] .node-eyebrow{font-size:9px}
+  body.architecture-mode .graph-node[data-view="architecture"] .node-description{font-size:10px;line-height:1.18;-webkit-line-clamp:3}
+}
